@@ -1,0 +1,23 @@
+spring:
+  application.name: invoice-reader
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/invoices;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  servlet.multipart:
+    max-file-size: 10MB
+    max-request-size: 10MB
+reader:
+  ocr:
+    tesseract-path: ${TESSERACT_PATH:tesseract}   # OCR for images / scanned PDFs; skipped if not installed
+    language: ${TESSERACT_LANG:eng}
+  llm:
+    # Optional: any OpenAI-compatible chat completions endpoint fills fields the rules could not find.
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+    model: ${LLM_MODEL:gpt-4o-mini}
+  tolerance: 1.00   # rupees allowed between computed and stated totals
+management.endpoints.web.exposure.include: health,info

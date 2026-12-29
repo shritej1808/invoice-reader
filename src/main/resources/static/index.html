@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GST Invoice Reader</title>
+  <link rel="stylesheet" href="bento.css" />
+  <style>#drop{border:3px dashed #111;border-radius:22px;padding:34px;text-align:center;cursor:pointer;background:#fafafa}#drop.hover{background:#b6f23c}
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px}.kv b{font-weight:600;color:#555}</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span> GST Invoice Reader</div>
+    <a class="pill" href="/api/invoices.csv">Export CSV</a>
+  </header>
+  <h1>Invoices in, <span class="accent">clean data out.</span></h1>
+  <p class="sub">Drop a PDF, a photo or text. It extracts the GST fields and checks GSTIN checksums, the tax type and the totals.</p>
+  <div id="drop">Drop invoice here or click to choose (PDF, JPG, PNG, TXT)<input type="file" id="file" hidden accept=".pdf,.png,.jpg,.jpeg,.txt" /></div>
+  <p id="err" class="err"></p>
+  <section class="bento" style="margin-top:20px">
+    <div class="tile blue"><span class="label">Invoices</span><strong id="cnt">0</strong></div>
+    <div class="tile lime"><span class="label">Clean</span><strong id="ok">0</strong></div>
+    <div class="tile yellow"><span class="label">Warnings</span><strong id="warn">0</strong></div>
+    <div class="tile red"><span class="label">Errors</span><strong id="bad">0</strong></div>
+  </section>
+  <section class="card" id="detail" style="display:none">
+    <div class="row" style="justify-content:space-between"><h2 id="dTitle"></h2><span id="dStatus" class="chip"></span></div>
+    <div class="kv" id="dFields"></div>
+    <h3>Checks</h3><table><tbody id="dFindings"></tbody></table>
+  </section>
+  <section class="card">
+    <h2>Uploaded</h2>
+    <table><thead><tr><th>File</th><th>Invoice</th><th>Seller GSTIN</th><th class="r">Total</th><th>Status</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

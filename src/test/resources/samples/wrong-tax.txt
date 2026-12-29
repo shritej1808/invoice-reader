@@ -1,0 +1,10 @@
+Pune Components
+GSTIN 27PQRSX5678K1ZY
+Invoice Number: PC-889
+Dated: 03/02/2026
+Buyer: Acme Retail LLP, GSTIN 29WXYZA9876B1ZM
+HSN 8481
+Sub Total 20,000.00
+CGST 9% 1,800.00
+SGST 9% 1,800.00
+Total Amount 23,700.00
