@@ -4,14 +4,16 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GST Invoice Reader</title>
   <link rel="stylesheet" href="bento.css" />
-  <style>#drop{border:3px dashed #111;border-radius:22px;padding:34px;text-align:center;cursor:pointer;background:#fafafa}#drop.hover{background:#b6f23c}
+  <style>#drop{border:2px dashed #c9c9d2;border-radius:22px;padding:34px;text-align:center;cursor:pointer;background:#fafafa}#drop.hover{background:#b6f23c}
   .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px}.kv b{font-weight:600;color:#555}</style>
+  <meta name="theme-color" content="#4f46e5" />
+  <style>:root{--accent:#4f46e5}</style>
 </head>
 <body>
 <main class="page">
   <header class="top">
     <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span> GST Invoice Reader</div>
-    <a class="pill" href="/api/invoices.csv">Export CSV</a>
+    <a class="pill" href="api/invoices.csv">Export CSV</a>
   </header>
   <h1>Invoices in, <span class="accent">clean data out.</span></h1>
   <p class="sub">Drop a PDF, a photo or text. It extracts the GST fields and checks GSTIN checksums, the tax type and the totals.</p>
@@ -32,6 +34,7 @@
     <h2>Uploaded</h2>
     <table><thead><tr><th>File</th><th>Invoice</th><th>Seller GSTIN</th><th class="r">Total</th><th>Status</th><th></th></tr></thead><tbody id="list"></tbody></table>
   </section>
+  <footer class="foot"><span>GST Invoice Reader · built by <a href="https://github.com/shritej1808">Shritej KV</a></span><a href="https://github.com/shritej1808/invoice-reader" target="_blank" rel="noopener">Source on GitHub →</a></footer>
 </main>
 <script src="app.js"></script>
 </body>

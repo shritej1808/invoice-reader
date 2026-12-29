@@ -8,7 +8,7 @@ async function upload(file) {
   const fd = new FormData();
   fd.append("file", file);
   $("err").textContent = "Reading…";
-  const r = await fetch("/api/invoices", { method: "POST", body: fd });
+  const r = await fetch("api/invoices", { method: "POST", body: fd });
   const body = await r.json();
   if (!r.ok) { $("err").textContent = body.error || r.status; return; }
   $("err").textContent = "";
@@ -31,10 +31,10 @@ function show(id) {
   $("dFindings").innerHTML = p.findings.map((f) => `<tr><td><span class="chip ${CHIP[f.level]}">${f.level}</span></td><td><code>${esc(f.code)}</code></td><td>${esc(f.message)}</td></tr>`).join("");
 }
 window.show = show;
-window.del = async (id) => { await fetch(`/api/invoices/${id}`, { method: "DELETE" }); load(); };
+window.del = async (id) => { await fetch(`api/invoices/${id}`, { method: "DELETE" }); load(); };
 
 async function load() {
-  items = await (await fetch("/api/invoices")).json();
+  items = await (await fetch("api/invoices")).json();
   $("cnt").textContent = items.length;
   ["OK", "WARN", "ERROR"].forEach((s, i) => ($(["ok", "warn", "bad"][i]).textContent = items.filter((x) => x.status === s).length));
   $("list").innerHTML = items.map((p) => `<tr><td><a href="#" onclick="show(${p.id});return false">${esc(p.fileName)}</a></td><td>${esc(p.data.invoiceNumber || "–")}</td>
