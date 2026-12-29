@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="finance">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GST Invoice Reader</title>
+  <meta name="color-scheme" content="light dark" />
   <link rel="stylesheet" href="bento.css" />
-  <style>#drop{border:2px dashed #c9c9d2;border-radius:22px;padding:34px;text-align:center;cursor:pointer;background:#fafafa}#drop.hover{background:#b6f23c}
-  .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px}.kv b{font-weight:600;color:#555}</style>
+  <script src="theme.js"></script>
+  <style>#drop{border:2px dashed var(--line-2);border-radius:22px;padding:34px;text-align:center;cursor:pointer;background:var(--surface-2)}#drop.hover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:var(--accent)}
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px}.kv b{font-weight:600;color:var(--muted)}</style>
   <meta name="theme-color" content="#4f46e5" />
   <style>:root{--accent:#4f46e5}</style>
 </head>
